@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>小花Brunch 員工系統</title>
+<meta name="claude:search" content="小花Brunch早午餐店的員工管理系統：每日天氣與空氣品質、公布欄、客訴改善、行事曆、班表、打卡、SOP、薪資換算。主理人與員工兩種權限，樣式與小花食堂系統一致。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFFFF;--cd:#FFFFFF;--sd:#F7F3EC;--bd:#EDE4D3;--pk:#8A6E52;--or:#B89A78;--tx:#33261A;--mu:#8C7A65;--gr:#5C8A6E;--bl:#F7F3EC;--hd:#6B4E36;
+--shadow:0 2px 10px rgba(60,40,20,.06);--font-num:'Inter','SF Pro Display',sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:15px;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0;background:var(--bg);color:var(--tx);min-height:100vh;font-family:'Noto Sans TC','PingFang TC',sans-serif;font-weight:400;overflow-x:hidden;overflow-wrap:anywhere}
+b{font-weight:700}
+h2{font-size:10px;font-weight:400;color:var(--mu);letter-spacing:.12em;text-transform:uppercase;margin:4px 2px 12px}
+h3{font-size:14px;font-weight:700;margin:0 0 4px}
+.mu{color:var(--mu);font-size:12px;line-height:1.6}
+.page{max-width:640px;margin:0 auto;padding:14px 14px 90px}
+
+/* 頂部列（同食堂 topbar） */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--cd);border-bottom:1px solid var(--bd);box-shadow:var(--shadow)}
+.av{width:auto;height:32px;border-radius:0;background:none;object-fit:contain}
+.lg{font-size:16px;font-weight:400;color:var(--pk);letter-spacing:-.01em}
+.en{font-size:11px;color:var(--mu);letter-spacing:0}
+.hero .en,.hero .mu{color:#FDF8F2;opacity:.75}
+
+/* 導覽列（同食堂 nav） */
+nav{position:relative;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 8px;background:var(--cd);border-bottom:1px solid var(--bd)}
+nav button{flex-shrink:0;border:0;background:transparent;color:var(--mu);padding:11px 13px;font-size:12px;font-weight:700;border-bottom:2.5px solid transparent;border-radius:0;white-space:nowrap;letter-spacing:0;transition:color .2s,border-color .2s}
+nav button.on{color:var(--pk);border-bottom-color:var(--pk);font-weight:700}
+.ic{font-size:12px;margin-right:3px}
+.rd{display:inline-block;min-width:7px;height:7px;border-radius:99px;background:#A5695C;margin-left:3px;vertical-align:top;font-style:normal;font-size:9px;line-height:7px;color:#fff;text-align:center}
+.rd.n{min-width:14px;height:14px;line-height:14px;padding:0 3px;margin-top:-2px}
+
+/* 卡片／Hero */
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.hero{background:var(--pk);color:#FDF8F2;border:0;border-radius:16px;padding:18px}
+.hero .t{font-family:var(--font-num);font-size:24px;font-weight:700;color:inherit;line-height:1.2}
+div.hero:not(.c){background:var(--sd);color:var(--tx);border:1px solid var(--bd);text-align:center;padding:22px 16px;margin-bottom:14px}
+div.hero:not(.c) .mu{color:var(--mu);opacity:1}
+div.hero:not(.c) .en{color:var(--mu);opacity:1}
+.ttl{font-size:20px;font-weight:400;color:var(--pk);margin:8px 0 2px;letter-spacing:0}
+.lgo{width:60%;max-width:240px;display:block;margin:0 auto}
+.t{font-family:var(--font-num);font-size:20px;font-weight:400;color:var(--pk);font-variant-numeric:tabular-nums}
+.tp,.rn{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.tp{width:38px;text-align:right}.rn{width:54px;text-align:right}
+
+/* 按鈕（同食堂 btn-primary / btn-sm / btn-danger） */
+button{font:inherit;font-size:13px;font-weight:700;letter-spacing:0;background:var(--pk);color:#fff;border:0;border-radius:9px;padding:10px 18px;cursor:pointer;transition:opacity .2s}
+button:active{opacity:.8}
+button.g{background:var(--bg);color:var(--mu);border:1px solid var(--bd)}
+button.d{background:#FEF0F0;color:#A5695C;border:1px solid #E8BEBE}
+button.s{padding:5px 11px;font-size:12px;border-radius:7px}
+button.pb{font-size:16px;padding:12px 26px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gr);margin-right:5px}
+
+/* 表單（同食堂 input / label） */
+label{display:block;font-size:10px;font-weight:700;color:var(--mu);letter-spacing:.06em;margin:0 0 4px}
+input,select,textarea{font:inherit;font-size:13px;width:100%;padding:9px 11px;margin:0 0 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);outline:0;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--or)}
+input[type=checkbox]{width:auto}
+textarea{min-height:110px}
+
+/* 列表列 */
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1;min-width:0}
+.ln{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.c>.ln:last-child{border-bottom:0}.ln>*{flex:none}.ln>.sp{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.wr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.wr:last-child{border:0}.wr>*{min-width:0}.wr .e{width:24px;text-align:center}.wr.hi{border-left:2px solid var(--pk);padding-left:8px}
+
+/* 標籤（同食堂 badge） */
+.tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:400;background:var(--sd);color:var(--pk);border:1px solid var(--bd)}
+.tag.ok{background:#EBF5EB;color:#5C8A6E;border-color:#BAD8BA}
+.tag.warn{background:#FEF9E0;color:#B08A4B;border-color:#E8D898}
+
+/* 行事曆／班表月曆（同食堂 cal-cell） */
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cg i{font-style:normal}
+.wh{font-size:11px;font-weight:700;color:var(--mu);padding:0 0 4px}
+.cg button.dc{min-height:44px;padding:6px 0 2px;background:var(--sd);color:var(--tx);border:1px solid var(--bd);border-radius:8px;font-size:11px;font-weight:700}
+.cg button.dc.td{outline:0;color:#4F8A82;font-weight:900}
+.cg button.dc.sel{background:#F6EFE3;color:var(--tx);border:2px solid #B0812E}
+.dt{display:block;height:10px;line-height:10px;font-size:14px;color:var(--pk)}.dc.sel .dt{color:var(--pk)}
+
+/* 彈窗（同食堂 app-modal） */
+.mo{position:fixed;inset:0;background:rgba(40,30,20,.45);display:flex;align-items:center;justify-content:center;z-index:900;padding:24px;overflow:hidden}
+.md{background:var(--cd);color:var(--tx);border-radius:16px;padding:20px;width:100%;max-width:340px;max-height:88vh;overflow-x:hidden;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.md h3{font-size:14px;margin-bottom:14px}
+.md input,.md select,.md textarea{width:100%;max-width:100%;min-width:0;display:block}
+.md input[type=date],.md input[type=time],.md input[type=number],.md select{height:36px;-webkit-appearance:none;appearance:none}
+.md textarea{min-height:70px}
+img.p{max-width:100%;border-radius:10px;margin-top:6px}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none}
+</style></head><body>
+<div id="app"></div>
+<script>
+/* ============ 只需要改這一區 ============ */
+
+window.CFG={
+ firebase:{
+  apiKey:"AIzaSyAEgxOeDnVosAlfe1oxVQ7sWZlj-mBnjII",
+  authDomain:"xiaohua-brunch.firebaseapp.com",
+  projectId:"xiaohua-brunch",
+  storageBucket:"xiaohua-brunch.firebasestorage.app",
+  messagingSenderId:"169037241667",
+  appId:"1:169037241667:web:66b09a245f01253f3ba3f6"
+ },
+ owner:"a7015004@gmail.com",
+ tablet:"tablet@xiaohua-brunch.com",
+ lat:24.0995,lon:120.6780
+};
+
+/* ======================================== */
+</script>
+<script>
+/* ★★ 這一行請換成你舊檔案裡原本的 const LOGO="data:image/png;base64,...."; 整行 ★★ */
+const LOGO="";
+const f=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return f(d)};
+const WD='日一二三四五六';const wd=s=>'週'+WD[new Date(s+'T00:00').getDay()];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const age=b=>{if(!b)return'-';const t=new Date(),d=new Date(b);let a=t.getFullYear()-d.getFullYear();if(t<new Date(t.getFullYear(),d.getMonth(),d.getDate()))a--;return a};
+const mins=t=>{const[h,m]=t.split(':');return +h*60+ +m};
+const pm=p=>p.out?Math.max(0,Math.floor(mins(p.out)/15)*15-Math.ceil(mins(p.in)/15)*15):0;
+const nowT=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const nid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
+const DB={users:[],notices:[],cmp:[],ev:[],shifts:[],punch:[],sop:[],req:[],chk:[],ho:[],tpl:{open:['開燈、開機器','檢查冰箱溫度','備料','打掃桌面與地板','準備零錢'],close:['關火、關瓦斯','清潔機器','冰箱食材覆膜','倒垃圾','鎖門、關燈','關閉電源']},rate:{},presets:['分薯條','分湯圓','分小肉豆','切蘿蔔糕','煮飯']};
+let me=null,tab='wx',notif=false,tabletOn=false;
+const IC={wx:'☀️',bd:'📢',cp:'🌱',ho:'📝',ck:'✅',cal:'📅',sh:'🗓️',rq:'🙋',pu:'⏰',sop:'📖',pay:'💰',st:'👥'};
+const TABS=[['wx','天氣','o s'],['bd','公布欄','o s'],['cp','客訴改善','o s'],['ho','交班','o s'],['ck','檢查表','o s'],['cal','行事曆','o s'],['sh','班表','o s'],['rq','請假換班','o s'],['pu','打卡','o s t'],['sop','SOP','o s'],['pay','薪資','o'],['st','人員','o']];
+const isO=()=>me.role==='owner';
+const U=i=>DB.users.find(u=>u.id==i)||{name:'(已刪除)'};
+
+function form(title,fs,ok){const m=document.createElement('div');m.className='mo';
+m.innerHTML=`<div class=md><h3>${title}</h3>${fs.map(x=>`<label>${x.l}</label>`+(x.t=='textarea'?`<textarea name=${x.k}>${esc(x.v)}</textarea>`:x.t=='select'?`<select name=${x.k}>${x.o.map(o=>`<option value="${o[0]}" ${o[0]==x.v?'selected':''}>${o[1]}</option>`).join('')}</select>`:x.t=='file'?`<input type=file name=${x.k} accept="image/*">`:`<input type=${x.t||'text'} name=${x.k} value="${esc(x.v)}">`)).join('')}<div class=row><button class=g data-x>取消</button><span class=sp></span><button data-ok>儲存</button></div></div>`;
+document.body.appendChild(m);m.querySelector('[data-x]').onclick=()=>m.remove();
+m.querySelector('[data-ok]').onclick=()=>{const v={};let pend=0;m.querySelectorAll('[name]').forEach(e=>{if(e.type=='file'){if(e.files[0]){pend++;const r=new FileReader();r.onload=()=>{v[e.name]=r.result;if(!--pend)fin()};r.readAsDataURL(e.files[0])}}else v[e.name]=e.value});
+const fin=()=>{m.remove();ok(v);R()};if(!pend)fin()}}
+
+function login(){return `${CFG.firebase.apiKey?'':'<div class=mu style="color:#A5695C">尚未填入 Firebase 設定</div>'}<div class=hero><img class=lgo src="${LOGO}" onerror="this.style.display='none'"><div class=ttl>小花Brunch</div><div class=en>早午餐 | BRUNCH · 員工系統</div><div class=mu style="margin-top:8px">尋找一天的美好！</div></div>
+<div class=c><label>Email</label><input id=em type=email autocomplete=username><label>密碼</label><input id=pw type=password autocomplete=current-password><div id=er class=mu style="color:#A5695C;min-height:20px"></div><button style="width:100%" onclick="A.li()">登入</button></div>
+<button class=g style="width:100%;margin-bottom:8px" onclick="A.fp()">忘記密碼？</button>
+<button class=g style="width:100%" onclick="A.reg()">新員工註冊</button>`}
+
+const WE=c=>c==0?'☀️':c<=2?'🌤️':c==3?'☁️':c<=48?'🌫️':c<=57?'🌦️':c<=67?'🌧️':c<=77?'❄️':c<=82?'🌧️':c<=86?'❄️':'⛈️';
+let WX=null,AQ=null;
+async function loadWx(){try{const q=`latitude=${CFG.lat}&longitude=${CFG.lon}`;const[a,b]=await Promise.all([fetch(`https://api.open-meteo.com/v1/forecast?${q}&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTaipei&forecast_days=7`).then(r=>r.json()),fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}&current=us_aqi,pm2_5&timezone=Asia%2FTaipei`).then(r=>r.json())]);WX=a;AQ=b.current}catch(e){console.error(e)}R()}
+function wx(){if(!WX)return '<div class=mu style="padding-top:20px">載入天氣中…</div>';
+const H=WX.hourly,D=WX.daily,t=day(0);const at=h=>{const i=H.time.indexOf(`${t}T${String(h).padStart(2,'0')}:00`);return i<0?null:{c:H.weather_code[i],t:Math.round(H.temperature_2m[i]),r:H.precipitation_probability[i]}};
+const S=[[4,'凌晨 4:00'],[8,'早上 8:00'],[12,'中午 12:00'],[15,'下午 3:00'],[18,'傍晚 6:00'],[21,'夜間 9:00']].map(([h,l])=>[l,at(h)]);const m4=at(4),n12=at(12);
+const tip=`${n12?`中午降雨 ${n12.r}%，${n12.r>=40?'記得帶把小傘':'不用帶傘'}。`:''}${m4?`凌晨 ${m4.t}°，${m4.t<20?'披件薄外套':m4.t<25?'帶件薄外套備用':'穿著輕便即可'}。`:''}`;
+const aq=AQ?AQ.us_aqi:null;const al=aq==null?'':aq<=50?'良好':aq<=100?'普通':aq<=150?'對敏感族群不健康':'不健康';
+return `<div class="c hero"><div class=en>🌼 今天 · 大里區立新二街</div><div class=t style="margin:6px 0">${WE(D.weather_code[0])} ${Math.round(D.temperature_2m_min[0])}° – ${Math.round(D.temperature_2m_max[0])}°</div><div class=mu style="font-size:11.5px;margin-top:4px">${tip}</div></div>
+<div class=c><h3>今天的溫度</h3>${S.map(([l,x])=>x?`<div class=wr><span class=e>${WE(x.c)}</span><span class=sp>${l}</span><b class=tp>${x.t}°</b><span class="mu rn">💧${x.r}%</span></div>`:'').join('')}</div>
+<div class=c><h3>空氣品質</h3>${aq==null?'<div class=mu>暫時無法取得</div>':`<div class=row><span class="tag ${aq<=50?'ok':'warn'}">AQI ${aq} ${al}</span><span class=mu>PM2.5 ${Math.round(AQ.pm2_5)}</span></div><div class=mu style="margin-top:6px">${aq<=50?'空氣良好，過敏體質可安心出門。':'未達良好標準（50 以下），過敏體質凌晨出門建議戴口罩。'}</div>`}</div>
+<div class=c><h3>未來一週</h3>${D.time.map((d,i)=>`<div class=wr><span class=e>${WE(D.weather_code[i])}</span><span class=sp>${i?'週'+WD[new Date(d+'T00:00').getDay()]+' '+d.slice(5):'今天'}</span><span>${Math.round(D.temperature_2m_min[i])}° – ${Math.round(D.temperature_2m_max[i])}°</span><span class="mu rn">💧${D.precipitation_probability_max[i]}%</span></div>`).join('')}</div>
+<div class=mu>氣象與空品資料：Open-Meteo（空品為美國 AQI 標準）</div>`}
+
+function bd(){return `<h2>大聲公布欄</h2>${isO()?'<button onclick="A.nt()">＋ 發佈公告</button><br><br>':''}${DB.notices.sort((a,b)=>b.t<a.t?-1:1).map(n=>`<div class=c><h3>📌 ${esc(n.title)}</h3><div class=mu>${n.t} ${wd(n.t)}</div><div style="white-space:pre-wrap">${esc(n.body)}</div>${isO()?`<div class=mu style="margin-top:6px">已讀：${(n.read||[]).map(i=>esc(U(i).name)).join('、')||'無'}　未讀：${DB.users.filter(u=>u.role!='owner'&&!u.isOwner&&!(n.read||[]).includes(u.id)).map(u=>esc(u.name)).join('、')||'無'}</div><div class=row style="margin-top:8px"><button class="s g" onclick="A.nt(${n.id})">編輯</button><button class="s d" onclick="A.del('notices',${n.id})">刪除</button></div>`:(n.read||[]).includes(me.id)?'<span class="tag ok">✓ 你已讀</span>':`<button onclick="A.rd('notices',${n.id})">👍 我知道了</button>`}</div>`).join('')||'<div class=mu>還沒有公告</div>'}`}
+
+function cp(){return `<h2>客訴改善對策</h2>${isO()?'<button onclick="A.cp()">＋ 新增客訴</button><br><br>':''}${DB.cmp.map(c=>`<div class=c><div class=row><h3 class=sp>${c.date} ${esc(c.who)}</h3><span class="tag ${c.prog=='已完成'?'ok':''}">${esc(c.prog)}</span></div><div><b>原因：</b>${esc(c.why)}</div><div><b>改善對策：</b>${esc(c.fix)}</div>
+<div class=row style="margin-top:8px">${isO()?`<span class=mu>已讀：${c.read.map(i=>U(i).name).join('、')||'無'}</span><span class=sp></span><button class="s g" onclick="A.cp(${c.id})">編輯</button><button class="s d" onclick="A.del('cmp',${c.id})">刪除</button>`:c.read.includes(me.id)?'<span class="tag ok">✓ 你已讀</span>':`<button onclick="A.rd('cmp',${c.id})">👍 知道了</button>`}</div></div>`).join('')||'<div class=mu>目前沒有客訴 🎉</div>'}`}
+
+let prEdit=false;let cm=day(0).slice(0,7),sel=day(0);
+function mv(n){const[y,m]=cm.split('-').map(Number);cm=f(new Date(y,m-1+n,1)).slice(0,7);R()}
+function mbar(){const[y,m]=cm.split('-');return `<div class=ln style="justify-content:space-between"><button class="g s" onclick="mv(-1)">‹</button><b>${y} 年 ${+m} 月</b><button class="g s" onclick="mv(1)">›</button></div>`}
+function grid(dots){const[y,m]=cm.split('-').map(Number);const first=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();let h=mbar()+`<div class=cg>${[...'日一二三四五六'].map(x=>`<i class=wh>${x}</i>`).join('')}`;for(let i=0;i<first;i++)h+='<i></i>';
+for(let d=1;d<=n;d++){const s=`${cm}-${String(d).padStart(2,'0')}`;h+=`<button class="dc ${s==sel?'sel':''} ${s==day(0)?'td':''}" onclick="sel='${s}';R()">${d}<span class=dt>${dots(s)?'•':''}</span></button>`}return h+'</div>'}
+function cal(){const L=DB.ev.filter(e=>e.date==sel);return `<h2>行事曆</h2><div class=c>${grid(s=>DB.ev.some(e=>e.date==s))}</div>
+<div class=c><div class=ln><b class=sp>${sel.slice(5)} ${wd(sel)}</b>${isO()?'<button class=s onclick="A.ev(\'\')">＋ 新增</button>':''}</div>${isO()?`<div class=row style="margin:6px 0 4px">${DB.presets.map((x,i)=>`<button class="g s" onclick="${prEdit?`A.dp(${i})`:`A.evp(${i})`}">${prEdit?'✕ ':''}${esc(x)}</button>`).join('')}<button class=s onclick="A.pa()">＋ 自訂</button><button class="g s" onclick="prEdit=!prEdit;R()">${prEdit?'完成':'管理'}</button></div>`:''}${L.map(e=>`<div class=ln>${isO()?`<input type=checkbox style="margin:0" ${e.done?'checked':''} onchange="A.tg(${e.id})">`:e.done?'✓':'○'}<span class=tag>${esc(e.type)}</span><span class=sp style="${e.done?'text-decoration:line-through;opacity:.5':''}">${esc(e.text)}</span>${isO()?`<button class="s g" onclick="A.ev('',${e.id})">編</button><button class="s d" onclick="A.del('ev',${e.id})">刪</button>`:''}</div>`).join('')||'<div class=mu style="padding-top:8px">這天沒有行程</div>'}</div>`}
+
+function sh(){const my=s=>isO()||s.uid==me.id;const L=DB.shifts.filter(s=>s.date==sel&&my(s));const tm=DB.shifts.find(s=>s.date==day(1)&&s.uid==me.id);
+return `<h2>班表</h2>${tm?`<div class="c hero mu">明天上班　${tm.s}–${tm.e}</div>`:''}${isO()?'':`<button class="${notif?'g':''} s" onclick="A.nf()" style="margin-bottom:12px">${notif?'已開啟隔天上班提醒':'開啟隔天上班提醒'}</button>`}
+<div class=c>${grid(d=>DB.shifts.some(s=>s.date==d&&my(s)))}</div>
+<div class=c><div class=ln><b class=sp>${sel.slice(5)} ${wd(sel)}</b>${isO()?'<button class=s onclick="A.sh()">＋ 排班</button>':''}</div>${L.map(s=>`<div class=ln><b>${isO()?esc(U(s.uid).name):'我的班'}</b><span class=sp>${s.s}–${s.e}</span>${isO()?`<button class="s g" onclick="A.sh(${s.id})">編</button><button class="s d" onclick="A.del('shifts',${s.id})">刪</button>`:''}</div>`).join('')||'<div class=mu style="padding-top:8px">這天沒有班</div>'}</div>`}
+
+function pu(){const staff=DB.users.filter(u=>u.role!='owner');
+if(me.role=='tablet'||(isO()&&tabletOn)){return `<h2>店內打卡</h2>${isO()?'<button class="g s" onclick="tabletOn=false;R()" style="margin-bottom:12px">離開平板模式</button>':''}<div class=c>${staff.map(u=>{const o=DB.punch.find(p=>p.uid==u.id&&p.date==day(0)&&!p.out);return `<div class=ln style="padding:14px 0"><b class=sp style="font-size:17px">${esc(u.name)}</b>${o?`<span class=mu>上班 ${o.in}</span><button class=pb onclick="A.po(${u.id})">下班</button>`:`<button class=pb onclick="A.pi(${u.id})">上班</button>`}</div>`}).join('')}</div>`}
+const L=DB.punch.filter(p=>p.date.startsWith(cm)&&(isO()||p.uid==me.id)).sort((a,b)=>a.date<b.date?1:-1);
+return `<h2>打卡紀錄</h2>${abnCard()}${isO()?'<div class=row style="margin-bottom:10px"><button class=s onclick="tabletOn=true;R()">進入平板模式</button><button class="g s" onclick="A.pe()">＋ 補登</button></div>':'<div class=mu style="margin-bottom:8px">請在店內平板打卡，這裡只能查看。</div>'}<div class=c>${mbar()}${L.map(p=>`<div class=ln><span>${p.date.slice(5)} ${wd(p.date)}</span>${isO()?`<b>${esc(U(p.uid).name)}</b>`:''}<span>${p.in}–${p.out||'未下班'}</span><span class="sp mu">${esc(p.note)}</span>${isO()?`<button class="s g" onclick="A.pe(${p.id})">編</button><button class="s d" onclick="A.del('punch',${p.id})">刪</button>`:''}</div>`).join('')||'<div class=mu style="padding-top:8px">這個月沒有紀錄</div>'}</div>`}
+
+function sop(){return `<h2>SOP</h2>${isO()?'<button onclick="A.sp()">＋ 新增 SOP</button><br><br>':''}${DB.sop.map(s=>`<div class=c><h3>${esc(s.title)}</h3><div style="white-space:pre-wrap">${esc(s.body)}</div>${s.img?`<img class=p src="${s.img}">`:''}${isO()?`<div class=row style="margin-top:8px"><button class="s g" onclick="A.sp(${s.id})">編輯</button><button class="s d" onclick="A.del('sop',${s.id})">刪除</button></div>`:''}</div>`).join('')||'<div class=mu>還沒有 SOP</div>'}`}
+
+function pay(){const mo=cm;const st=DB.users.filter(u=>u.role!='owner');let tot=0;
+return `<h2>薪資換算 <span class=tag>僅主理人</span></h2>${mbar()}<div class=mu style="margin:6px 0 10px">時薪制 · 15 分鐘一算（上班往後進位、下班往前捨去）<br>無加班費、無遲到扣款</div><br>${st.map(u=>{const L=DB.punch.filter(p=>p.uid==u.id&&p.date.startsWith(mo));const m=L.reduce((a,p)=>a+pm(p),0);const r=DB.rate[u.id]||0;const pay=Math.round(m/60*r);tot+=pay;
+return `<div class=c><div class=row><h3 class=sp>${esc(u.name)}</h3><button class="s g" onclick="A.rt(${u.id})">時薪 $${r}</button></div>${L.map(p=>`<div class=ln><span class=sp>${p.date.slice(5)} ${p.in}–${p.out||'?'}</span><span>${pm(p)/60}h</span></div>`).join('')}<div class=row style="margin-top:6px"><b class=sp>${m/60} 小時</b><span class=t>$${pay.toLocaleString()}</span></div></div>`}).join('')}<div class="c hero"><div class=row><b class=sp>本月薪資合計</b><span class=t>$${tot.toLocaleString()}</span></div></div>`}
+
+function st(){return `<h2>人員管理</h2><button class=s onclick="A.us()" style="margin-bottom:12px">＋ 新增人員</button><div class=c>${DB.users.map(u=>`<div class=ln><b>${esc(u.name)}</b><span class=tag>${age(u.bd)}歲</span>${u.isOwner?'<span class=tag>主理人</span>':''}<span class="sp mu">${u.bd} ${esc(u.ph)}</span>${u.role!='owner'?`<button class="s g" onclick="A.mo(${u.id})">${u.isOwner?'取消主理':'設主理'}</button><button class="s g" onclick="A.us(${u.id})">編</button><button class="s d" onclick="A.del('users',${u.id})">刪</button>`:''}</div>`).join('')}</div>`}
+
+
+const seen=k=>{try{return +localStorage.getItem('s_'+k)||0}catch(e){return 0}};
+const mark=k=>{try{localStorage.setItem('s_'+k,Date.now())}catch(e){}};
+function abn(){const out=[],now=new Date(),T=(d,t)=>new Date(d+'T'+t).getTime();
+ DB.shifts.filter(x=>x.date>=day(-1)&&x.date<=day(0)&&x.s&&x.e).forEach(x=>{const ps=DB.punch.filter(p=>p.uid==x.uid&&p.date==x.date);
+  if(!ps.length&&now>T(x.date,x.s)+30*60000)out.push({uid:x.uid,date:x.date,m:`${x.s} 的班還沒打上班卡`});
+  else if(ps.some(p=>!p.out)&&now>T(x.date,x.e)+60*60000)out.push({uid:x.uid,date:x.date,m:`${x.e} 下班後超過 1 小時還沒打下班卡`})});
+ DB.punch.forEach(p=>{if(!p.out&&p.date<day(0)&&!out.some(o=>o.uid==p.uid&&o.date==p.date))out.push({uid:p.uid,date:p.date,m:'上班後沒有打下班卡'})});
+ return out}
+function abnCard(){const L=abn();return L.length?`<div class=c style="border-color:#E8D898;background:#FEF9E0"><h3>⚠ 打卡提醒</h3>${L.map(o=>`<div class=ln style="white-space:normal"><span class=sp>${o.date.slice(5)} ${isO()?esc(U(o.uid).name)+'　':''}${o.m}</span></div>`).join('')}</div>`:''}
+function dotMap(){const d={};if(!me||me.role=='tablet')return d;const mine=x=>(x.read||[]).includes(me.id);
+ if(isO())d.rq=DB.req.filter(r=>r.status=='待審').length;
+ else{d.bd=DB.notices.some(n=>!mine(n));d.cp=DB.cmp.some(c=>!mine(c));d.rq=DB.req.some(r=>r.status!='待審'&&r.t>seen('rq'))}
+ d.ho=DB.ho.some(h=>h.uid!=me.id&&h.ts>seen('ho'));d.pu=abn().length>0;return d}
+
+function rq(){mark('rq');const L=[...DB.req].sort((a,b)=>b.t-a.t);
+return `<h2>請假／換班申請</h2>${isO()?'':'<button onclick="A.rq()" style="margin-bottom:12px">＋ 新增申請</button>'}${L.map(r=>`<div class=c><div class=row><h3 class=sp>${isO()?esc(U(r.uid).name)+'　':''}${esc(r.type)}　${r.date.slice(5)} ${wd(r.date)}</h3><span class="tag ${r.status=='同意'?'ok':r.status=='待審'?'warn':''}">${r.status}</span></div><div class=mu>${esc(r.note)||'（無說明）'}</div>${isO()?`<div class=row style="margin-top:8px">${r.status=='待審'?`<button class=s onclick="A.ap(${r.id},1)">同意</button><button class="s d" onclick="A.ap(${r.id},0)">不同意</button>`:''}<button class="s g" onclick="A.del('req',${r.id})">刪除紀錄</button></div>`:''}</div>`).join('')||'<div class=mu>目前沒有申請</div>'}`}
+
+let ckKind='open';
+function ck(){const k=ckKind,items=DB.tpl[k]||[],cid=d=>+(d.replace(/-/g,'')+(k=='open'?1:2)),rec=DB.chk.find(x=>x.id==cid(day(0)))||{done:[]};
+const hist=isO()?`<div class=c><h3>最近 7 天完成度</h3>${[...Array(7)].map((_,i)=>{const d=day(-i);return `<div class=ln><span class=sp>${d.slice(5)} ${wd(d)}</span>${['open','close'].map(kk=>{const r=DB.chk.find(x=>x.id==+(d.replace(/-/g,'')+(kk=='open'?1:2)));const n=r?r.done.length:0,t=(DB.tpl[kk]||[]).length;return `<span class="tag ${t&&n>=t?'ok':n?'warn':''}">${kk=='open'?'開店':'關店'} ${n}/${t}</span>`}).join('')}</div>`}).join('')}</div>`:'';
+return `<h2>開店／關店檢查表</h2><div class=row style="margin-bottom:12px"><button class="${k=='open'?'':'g'} s" onclick="ckKind='open';R()">開店</button><button class="${k=='close'?'':'g'} s" onclick="ckKind='close';R()">關店</button>${isO()?`<span class=sp></span><button class="g s" onclick="A.tp('${k}')">編輯清單</button>`:''}</div>
+<div class=c><div class=mu style="margin-bottom:6px">${day(0)} ${wd(day(0))}${rec.by?`　最後更新：${esc(rec.by)}`:''}</div>${items.map((x,i)=>`<div class=ln style="white-space:normal"><input type=checkbox style="margin:0" ${rec.done.includes(x)?'checked':''} onchange="A.ct('${k}',${i})"><span class=sp style="${rec.done.includes(x)?'text-decoration:line-through;opacity:.5':''}">${esc(x)}</span></div>`).join('')||'<div class=mu>尚未設定清單</div>'}</div>${hist}`}
+
+function ho(){mark('ho');const L=[...DB.ho].sort((a,b)=>b.ts-a.ts).slice(0,30);
+return `<h2>交班留言</h2><button onclick="A.ho()" style="margin-bottom:12px">＋ 新增留言</button>${L.map(h=>`<div class=c><div class=row><h3 class=sp>${esc(h.by)}</h3><span class=mu>${h.date.slice(5)} ${h.time}</span></div><div style="white-space:pre-wrap">${esc(h.text)}</div>${isO()?`<div class=row style="margin-top:8px"><button class="s d" onclick="A.del('ho',${h.id})">刪除</button></div>`:''}</div>`).join('')||'<div class=mu>還沒有留言</div>'}`}
+
+const V={wx:()=>abnCard()+wx(),bd,cp,ho,ck,cal,sh,rq,pu,sop,pay,st};
+function R(){const a=document.getElementById('app');const _n=a.querySelector('nav'),_sl=_n?_n.scrollLeft:0;
+if(!me){a.innerHTML=AUTHU?'<div class=mu style="text-align:center;padding:60px 20px">載入中…<br>若一直停在這裡，表示找不到你的人員資料，請聯絡主理人。<br><br><button class="g s" onclick="A.out()">登出</button></div>':'<div class=page>'+login()+'</div>';return}syncOut();
+const k=me.role=='tablet'?'t':isO()?'o':'s';const dm=dotMap();const tb=TABS.filter(t=>t[2].split(' ').includes(k));if(!tb.find(t=>t[0]==tab))tab=tb[0][0];
+a.innerHTML=`<div class=hd><img class=av src="${LOGO}" onerror="this.style.display='none'"><div class=sp><div class=lg>小花Brunch</div><div class=en>${esc(me.name)}${isO()?' · 主理人':''}</div></div><button class="g s" onclick="A.out()">登出</button></div><nav>${tb.map(t=>`<button class="${t[0]==tab?'on':''}" onclick="tab='${t[0]}';R();scrollTo(0,0)"><span class=ic>${IC[t[0]]}</span>${t[1]}${dm[t[0]]&&t[0]!=tab?`<i class="rd${dm[t[0]]===true?'':' n'}">${dm[t[0]]===true?'':dm[t[0]]}</i>`:''}</button>`).join('')}</nav><div class=page>${V[tab]()}</div>`;
+const nv=a.querySelector('nav');if(nv){nv.scrollLeft=_sl;const on=nv.querySelector('.on');if(on){const l=on.offsetLeft,r=l+on.offsetWidth;if(l<nv.scrollLeft)nv.scrollLeft=l-12;else if(r>nv.scrollLeft+nv.clientWidth)nv.scrollLeft=r-nv.clientWidth+12}}}
+
+const A={
+in(i){me=DB.users.find(u=>u.id==i);tab='wx';R()},
+tab(){me={id:0,name:'店內平板',role:'tablet'};tab='pu';R()},
+reg(){form('新員工註冊',[{k:'name',l:'姓名'},{k:'bd',l:'生日',t:'date'},{k:'ph',l:'手機號碼',t:'tel'}],v=>{if(!v.name)return;const u={id:nid(),name:v.name,bd:v.bd,ph:v.ph,role:'staff'};DB.users.push(u);me=u})},
+us(i){const u=DB.users.find(x=>x.id==i)||{};form(i?'編輯人員':'新增人員',[{k:'name',l:'姓名',v:u.name},{k:'bd',l:'生日',t:'date',v:u.bd},{k:'ph',l:'手機號碼',t:'tel',v:u.ph}],v=>{if(i)Object.assign(u,v);else DB.users.push({id:nid(),role:'staff',...v})})},
+del(t,i){DB[t]=DB[t].filter(x=>x.id!=i);R()},
+nt(i){const n=DB.notices.find(x=>x.id==i)||{};form('公告',[{k:'title',l:'標題',v:n.title},{k:'body',l:'內容',t:'textarea',v:n.body}],v=>{if(i)Object.assign(n,v);else DB.notices.push({id:nid(),t:day(0),read:[],...v})})},
+cp(i){const c=DB.cmp.find(x=>x.id==i)||{};form('客訴紀錄',[{k:'date',l:'發生日期',t:'date',v:c.date||day(0)},{k:'who',l:'客訴人',v:c.who},{k:'why',l:'原因',t:'textarea',v:c.why},{k:'fix',l:'改善對策',t:'textarea',v:c.fix},{k:'prog',l:'進度',t:'select',v:c.prog||'待處理',o:['待處理','進行中','已完成'].map(x=>[x,x])}],v=>{if(i)Object.assign(c,v);else DB.cmp.push({id:nid(),read:[],...v})})},
+evp(i){A.ev(DB.presets[i])},
+pa(){form('新增常用待辦',[{k:'n',l:'名稱（例：切蘿蔔糕）'}],v=>{const n=(v.n||'').trim();if(n&&!DB.presets.includes(n))DB.presets.push(n)})},
+dp(i){DB.presets.splice(i,1);R()},
+rd(i){DB.cmp.find(c=>c.id==i).read.push(me.id);R()},
+ev(ty,i){const e=DB.ev.find(x=>x.id==i)||{};form('行程／待辦',[{k:'date',l:'日期',t:'date',v:e.date||sel},{k:'type',l:'類型',t:'select',v:e.type||ty||'待辦',o:[...new Set(['待辦',...DB.presets,e.type].filter(Boolean))].map(x=>[x,x])},{k:'text',l:'內容',v:e.text||(ty?'':'')}],v=>{if(i)Object.assign(e,v);else DB.ev.push({id:nid(),done:false,...v})})},
+tg(i){const e=DB.ev.find(x=>x.id==i);e.done=!e.done;R()},
+sh(i){const s=DB.shifts.find(x=>x.id==i)||{};form('排班',[{k:'date',l:'日期',t:'date',v:s.date||sel},{k:'uid',l:'人員',t:'select',v:s.uid,o:DB.users.filter(u=>u.role!='owner').map(u=>[u.id,u.name])},{k:'s',l:'上班',t:'time',v:s.s||'05:00'},{k:'e',l:'下班',t:'time',v:s.e||'13:00'}],v=>{v.uid=+v.uid;if(i)Object.assign(s,v);else DB.shifts.push({id:nid(),...v})})},
+nf(){notif=!notif;try{if(notif&&window.Notification)Notification.requestPermission()}catch(e){}R()},
+pi(u){DB.punch.push({id:nid(),uid:u,date:day(0),in:nowT(),out:'',note:''});R()},
+po(u){DB.punch.find(p=>p.uid==u&&p.date==day(0)&&!p.out).out=nowT();R()},
+pe(i){const p=DB.punch.find(x=>x.id==i)||{};form('打卡紀錄／備註',[{k:'uid',l:'人員',t:'select',v:p.uid,o:DB.users.filter(u=>u.role!='owner').map(u=>[u.id,u.name])},{k:'date',l:'日期',t:'date',v:p.date||day(0)},{k:'in',l:'上班',t:'time',v:p.in},{k:'out',l:'下班',t:'time',v:p.out},{k:'note',l:'備註（臨時狀況）',v:p.note}],v=>{v.uid=+v.uid;if(i)Object.assign(p,v);else DB.punch.push({id:nid(),...v})})},
+sp(i){const s=DB.sop.find(x=>x.id==i)||{};form('SOP',[{k:'title',l:'標題',v:s.title},{k:'body',l:'步驟說明',t:'textarea',v:s.body},{k:'img',l:'上傳圖片（可不選）',t:'file'}],v=>{if(!v.img)delete v.img;if(i)Object.assign(s,v);else DB.sop.push({id:nid(),img:'',...v})})},
+rt(i){form('設定時薪',[{k:'r',l:'時薪（元）',t:'number',v:DB.rate[i]}],v=>{DB.rate[i]=+v.r||0})}};
+/* ================= 雲端同步 (Firebase) ================= */
+const COLS=['users','notices','cmp','ev','shifts','punch','sop','req','chk','ho'];
+let AUTHU=null,UNSUB=[],READY={},LAST={},OWN=false;
+const resetData=()=>{COLS.forEach(c=>{DB[c]=[];LAST[c]=new Map()});READY={}};resetData();
+const roleOf=u=>{const e=(u.email||'').toLowerCase();return e==CFG.owner.toLowerCase()?'owner':e==CFG.tablet.toLowerCase()?'tablet':'staff'};
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#33261A;color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:700;z-index:999;max-width:82vw;text-align:center';document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+const errMsg=e=>({'auth/invalid-credential':'帳號或密碼錯誤','auth/invalid-email':'Email 格式不正確','auth/email-already-in-use':'這個 Email 已經註冊過','auth/weak-password':'密碼至少 6 碼','auth/too-many-requests':'嘗試太多次，請稍後再試','auth/network-request-failed':'網路連線失敗'}[e.code]||e.code||e.message);
+const err=e=>{console.error(e);toast('同步失敗：'+(e.code||e.message))};
+function resolveMe(){if(!AUTHU)return;const p=DB.users.find(x=>x.uid==AUTHU.uid);if(p)me={...p,role:(roleOf(AUTHU)=='owner'||p.isOwner)?'owner':roleOf(AUTHU)}}
+function initCloud(){FB.onAuthStateChanged(FB.auth,u=>{UNSUB.forEach(f=>f());UNSUB=[];resetData();AUTHU=u;me=null;OWN=false;if(!u){R();return}start(u);R()});setInterval(()=>AUTHU&&loadWx(),1800000)}
+function start(u,fo){const{db,collection,doc,onSnapshot,query,where}=FB,role=fo?'owner':roleOf(u),own=(c,f)=>query(collection(db,c),where(f,'==',u.uid));OWN=role=='owner';
+ const L=(c,ref)=>UNSUB.push(onSnapshot(ref,s=>{DB[c]=s.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);LAST[c]=new Map(s.docs.map(d=>[d.id,JSON.stringify(d.data())]));if(c=='users'){resolveMe();if(me&&me.role=='owner'&&!OWN){UNSUB.forEach(f=>f());UNSUB=[];resetData();start(AUTHU,true);return}}R()},err));
+ const setg=s=>{s.docs.forEach(d=>{if(d.id=='rate')DB.rate=d.data().rate||{};if(d.id=='presets')DB.presets=d.data().list||DB.presets;if(d.id=='tpl')DB.tpl=d.data().tpl||DB.tpl});READY.rate=READY.presets=READY.tpl=true;LAST.rate=JSON.stringify(DB.rate);LAST.presets=JSON.stringify(DB.presets);LAST.tpl=JSON.stringify(DB.tpl);R()};
+ if(role=='owner'){COLS.forEach(c=>L(c,collection(db,c)));UNSUB.push(onSnapshot(collection(db,'settings'),setg,err))}
+ else if(role=='tablet'){me={id:0,name:'店內平板',role};L('users',collection(db,'users'));L('punch',collection(db,'punch'))}
+ else{L('users',own('users','uid'));['notices','cmp','ev','sop','chk','ho'].forEach(c=>L(c,collection(db,c)));L('shifts',own('shifts','auid'));L('punch',own('punch','auid'));L('req',own('req','auid'));
+  UNSUB.push(onSnapshot(doc(db,'settings','presets'),s=>{if(s.exists())DB.presets=s.data().list||DB.presets;R()},err));
+  UNSUB.push(onSnapshot(doc(db,'settings','tpl'),s=>{if(s.exists())DB.tpl=s.data().tpl||DB.tpl;R()},err))}
+ loadWx()}
+function syncOut(){if(!me||!window.FB)return;const{db,doc,setDoc,deleteDoc}=FB,W=me.role=='owner'?COLS:me.role=='tablet'?['punch']:[];
+ W.forEach(c=>{const last=LAST[c],cur=new Map(DB[c].map(x=>[String(x.id),x]));
+  cur.forEach((x,k)=>{let o=x;if(c=='punch'||c=='shifts')o={...x,auid:(DB.users.find(u=>u.id==x.uid)||{}).uid||null};const j=JSON.stringify(o);if(last.get(k)!==j){last.set(k,j);setDoc(doc(db,c,k),JSON.parse(j)).catch(err)}});
+  [...last.keys()].forEach(k=>{if(!cur.has(k)){last.delete(k);deleteDoc(doc(db,c,k)).catch(err)}})});
+ if(me.role=='owner')['rate','presets','tpl'].forEach(k=>{if(!READY[k])return;const j=JSON.stringify(DB[k]);if(j!==LAST[k]){LAST[k]=j;setDoc(doc(db,'settings',k),k=='rate'?{rate:DB.rate}:k=='presets'?{list:DB.presets}:{tpl:DB.tpl}).catch(err)}})}
+Object.assign(A,{
+ async li(){if(!window.FB)return toast('尚未設定 Firebase');try{await FB.signInWithEmailAndPassword(FB.auth,document.getElementById('em').value.trim(),document.getElementById('pw').value)}catch(e){document.getElementById('er').textContent=errMsg(e)}},
+ out(){FB.signOut(FB.auth)},
+ reg(){form('新員工註冊',[{k:'name',l:'姓名'},{k:'bd',l:'生日',t:'date'},{k:'ph',l:'手機號碼',t:'tel'},{k:'em',l:'Email（登入帳號）',t:'email'},{k:'pw',l:'密碼（至少 6 碼）',t:'password'}],async v=>{if(!window.FB)return toast('尚未設定 Firebase');if(!v.name||!v.em||(v.pw||'').length<6)return toast('請完整填寫，密碼至少 6 碼');try{const c=await FB.createUserWithEmailAndPassword(FB.auth,v.em.trim(),v.pw);const id=nid();await FB.setDoc(FB.doc(FB.db,'users',String(id)),{id,uid:c.user.uid,name:v.name,bd:v.bd,ph:v.ph,role:roleOf(c.user)=='owner'?'owner':'staff'})}catch(e){toast(errMsg(e))}})},
+ rd(c,i){FB.updateDoc(FB.doc(FB.db,c,String(i)),{read:FB.arrayUnion(me.id)}).catch(err)},
+ fp(){form('重設密碼',[{k:'em',l:'註冊時使用的 Email',t:'email',v:(document.getElementById('em')||{}).value||''}],async v=>{if(!v.em)return toast('請填寫 Email');try{await FB.sendPasswordResetEmail(FB.auth,v.em.trim());toast('已寄出重設信，請到信箱收信（也看一下垃圾郵件）')}catch(e){toast(errMsg(e))}})},
+ rq(){form('新增申請',[{k:'type',l:'類型',t:'select',v:'請假',o:[['請假','請假'],['換班','換班']]},{k:'date',l:'日期',t:'date',v:day(1)},{k:'note',l:'原因／想跟誰換班'}],async v=>{if(!v.date)return toast('請選日期');const id=nid();const r={id,uid:me.id,auid:AUTHU.uid,type:v.type,date:v.date,note:v.note||'',status:'待審',t:Date.now()};try{await FB.setDoc(FB.doc(FB.db,'req',String(id)),r);toast('已送出申請')}catch(e){err(e)}})},
+ ap(i,ok){const r=DB.req.find(x=>x.id==i);if(!r)return;
+  const fin=to=>{r.status=ok?'同意':'不同意';r.t=Date.now();if(ok){if(r.type=='請假')DB.shifts=DB.shifts.filter(x=>!(x.uid==r.uid&&x.date==r.date));else if(to){const x=DB.shifts.find(x=>x.uid==r.uid&&x.date==r.date);if(x)x.uid=+to}}R()};
+  if(ok&&r.type=='換班')form('同意換班',[{k:'to',l:'把這天的班換給誰',t:'select',v:'',o:[['','不調整班表'],...DB.users.filter(u=>u.role!='owner'&&u.id!=r.uid).map(u=>[u.id,u.name])]}],v=>fin(v.to));else fin()},
+ ct(k,i){const x=(DB.tpl[k]||[])[i],id=+(day(0).replace(/-/g,'')+(k=='open'?1:2));let r=DB.chk.find(y=>y.id==id);if(!r){r={id,date:day(0),kind:k,done:[],by:'',t:Date.now()};DB.chk.push(r)}
+  r.done=r.done.includes(x)?r.done.filter(y=>y!=x):[...r.done,x];r.by=me.name;r.t=Date.now();if(!isO())FB.setDoc(FB.doc(FB.db,'chk',String(id)),r).catch(err);R()},
+ tp(k){form(k=='open'?'編輯開店清單（一行一項）':'編輯關店清單（一行一項）',[{k:'t',l:'項目',t:'textarea',v:(DB.tpl[k]||[]).join('\n')}],v=>{DB.tpl[k]=v.t.split('\n').map(x=>x.trim()).filter(Boolean)})},
+ ho(){form('交班留言',[{k:'text',l:'想跟下一班說的話',t:'textarea'}],async v=>{if(!(v.text||'').trim())return;const id=nid();const h={id,uid:me.id,auid:AUTHU.uid,by:me.name,text:v.text.trim(),date:day(0),time:nowT(),ts:Date.now()};if(isO())DB.ho.push(h);else try{await FB.setDoc(FB.doc(FB.db,'ho',String(id)),h)}catch(e){err(e)}})},
+ async mo(i){const u=DB.users.find(x=>x.id==i);if(!u||!u.uid)return toast('這位人員還沒有登入帳號，無法設為主理人');u.isOwner=!u.isOwner;const uids=DB.users.filter(x=>x.isOwner&&x.uid).map(x=>x.uid);
+  try{await FB.setDoc(FB.doc(FB.db,'settings','owners'),{uids});toast(u.isOwner?'已設為主理人，對方重新登入後生效':'已取消主理人')}catch(e){u.isOwner=!u.isOwner;err(e)}R()}
+});
+
+['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,x=>x.preventDefault()));
+R();
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,arrayUnion} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+try{const app=initializeApp(CFG.firebase);
+window.FB={auth:getAuth(app),db:getFirestore(app),onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,sendPasswordResetEmail,collection,doc,setDoc,deleteDoc,updateDoc,onSnapshot,query,where,arrayUnion};
+initCloud()}catch(e){console.error(e)}
+</script>
+</body></html>
